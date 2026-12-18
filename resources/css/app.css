@@ -1,0 +1,199 @@
+@import '@fontsource/archivo/latin-400.css';
+@import '@fontsource/archivo/latin-400-italic.css';
+@import '@fontsource/archivo/latin-500.css';
+@import '@fontsource/archivo/latin-500-italic.css';
+@import '@fontsource/archivo/latin-600.css';
+@import '@fontsource/archivo/latin-700.css';
+@import '@fontsource/archivo/latin-800.css';
+@import '@fontsource/courier-prime/latin-400.css';
+@import '@fontsource/courier-prime/latin-700.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    html {
+        @apply scroll-smooth bg-chalk text-ink antialiased;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+    }
+
+    html::-webkit-scrollbar {
+        display: none;
+    }
+
+    body {
+        @apply bg-chalk font-sans text-ink;
+    }
+
+    ::selection {
+        @apply bg-ink text-chalk;
+    }
+
+    :focus-visible {
+        @apply outline-none ring-2 ring-ink ring-offset-2 ring-offset-chalk;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+}
+
+@layer components {
+    .site-container {
+        @apply mx-auto w-full max-w-site px-5 sm:px-8 lg:px-12;
+    }
+
+    .section-pad {
+        @apply py-16 sm:py-20 lg:py-28;
+    }
+
+    /*
+     * Archive Grotesque type scale.
+     * Archivo carries display and body copy; Courier Prime is reserved for
+     * archival metadata such as dates, indices, captions, and plate notes.
+     */
+    .type-display {
+        @apply font-display font-extrabold text-ink;
+        font-size: clamp(2.45rem, 5vw, 4.35rem);
+        line-height: 0.95;
+        letter-spacing: -0.04em;
+    }
+
+    .type-h2 {
+        @apply font-display font-extrabold text-ink;
+        font-size: clamp(1.9rem, 3.3vw, 2.9rem);
+        line-height: 1.02;
+        letter-spacing: -0.035em;
+    }
+
+    .type-h3 {
+        @apply font-display font-bold text-ink;
+        font-size: clamp(1.45rem, 2.1vw, 1.9rem);
+        line-height: 1.08;
+        letter-spacing: -0.03em;
+    }
+
+    /* Lighter italic accents inside heavy display headings. */
+    .font-display em,
+    .type-display em,
+    .type-h2 em,
+    .type-h3 em {
+        font-weight: 500;
+        font-style: italic;
+    }
+
+    .type-kicker {
+        @apply font-sans text-[11px] font-bold uppercase leading-none tracking-[0.12em] text-ash;
+    }
+
+    .archive-meta {
+        @apply font-mono text-xs leading-snug tracking-[0.01em];
+    }
+
+    .type-label {
+        @apply font-sans text-[13px] font-semibold leading-snug text-ink;
+    }
+
+    .type-lead {
+        @apply font-sans text-[1.0625rem] leading-[1.68] text-ash sm:text-lg;
+    }
+
+    .type-body {
+        @apply font-sans text-base leading-[1.72] text-ash;
+    }
+
+    .type-small {
+        @apply font-sans text-sm leading-relaxed text-ash;
+    }
+
+    .link-arrow {
+        @apply inline-flex items-center gap-2.5 text-[12px] font-bold uppercase tracking-[0.08em] text-ink underline-offset-4 hover:underline;
+    }
+
+    .link-arrow svg {
+        @apply size-4 transition-transform duration-200;
+    }
+
+    .link-arrow:hover svg,
+    .group:hover .link-arrow svg {
+        @apply translate-x-0.5;
+    }
+
+    /* Decorative monogram and project numerals for image-fallback plates. */
+    .plate::after {
+        position: absolute;
+        color: currentColor;
+        font-family: 'Archivo', Arial, sans-serif;
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.06em;
+        pointer-events: none;
+        user-select: none;
+    }
+
+    .plate-mark::after {
+        content: 'P';
+        top: 50%;
+        left: -0.08em;
+        font-size: clamp(13rem, 26vw, 22rem);
+        opacity: 0.055;
+        transform: translateY(-50%);
+    }
+
+    .plate-index::after {
+        content: attr(data-index);
+        right: -0.03em;
+        bottom: -0.14em;
+        font-size: clamp(7rem, 16vw, 12rem);
+        opacity: 0.075;
+    }
+
+    .btn {
+        @apply inline-flex h-12 items-center justify-center gap-2.5 rounded-[2px] border px-6 text-[12px] font-bold uppercase leading-none tracking-[0.08em] transition-colors duration-200;
+    }
+
+    .btn svg {
+        @apply size-4 transition-transform duration-200;
+    }
+
+    .btn:hover svg {
+        @apply translate-x-0.5;
+    }
+
+    .btn-primary {
+        @apply border-ink bg-ink text-chalk hover:border-graphite hover:bg-graphite;
+    }
+
+    .btn-outline {
+        @apply border-ink/30 bg-transparent text-ink hover:border-ink hover:bg-ink hover:text-chalk;
+    }
+
+    .btn-light {
+        @apply border-chalk bg-chalk text-ink hover:border-white hover:bg-white focus-visible:ring-chalk focus-visible:ring-offset-ink;
+    }
+
+    .btn-ghost {
+        @apply border-chalk/35 bg-transparent text-chalk hover:border-chalk hover:bg-chalk hover:text-ink focus-visible:ring-chalk focus-visible:ring-offset-ink;
+    }
+
+    .field-label {
+        @apply mb-2 block text-[12px] font-semibold uppercase leading-snug tracking-[0.08em] text-ink;
+    }
+
+    .field-input {
+        @apply block w-full rounded-[2px] border border-ink/25 bg-white px-3.5 py-3 text-[15px] leading-snug text-ink placeholder:text-ash focus:border-ink focus:outline-none focus:ring-1 focus:ring-ink;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .btn svg,
+    .link-arrow svg {
+        transition: none;
+    }
+}

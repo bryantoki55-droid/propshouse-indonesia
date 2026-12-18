@@ -1,0 +1,27 @@
+# Secrets and local environment files (configure env vars in Vercel instead)
+.env
+.env.*
+!.env.example
+
+# Dependencies restored during the Vercel build (Composer runs in vercel-php)
+/node_modules
+/vendor
+
+# Version control and editor metadata
+/.git
+/.idea
+/.vscode
+/.fleet
+
+# Local runtime output
+/storage/logs/*.log
+/storage/framework/cache/data/*
+/storage/framework/sessions/*
+/storage/framework/views/*.php
+/storage/framework/testing/*
+
+# Local test artifacts and notes
+/tests
+/phpunit.xml
+/.phpunit.result.cache
+/PROJECT_PROGRESS.md
